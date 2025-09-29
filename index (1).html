@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>मेरी किताबों का कलेक्शन</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+    header {
+      background: #4a148c;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background: #6a1b9a;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      padding: 40px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #4a148c;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .book {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+    }
+    .book img {
+      width: 100%;
+      border-radius: 10px;
+      height: 250px;
+      object-fit: cover;
+    }
+    .book button, .book input[type=file] {
+      margin: 10px 5px 0 5px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      display: inline-block;
+    }
+    .read-btn {
+      background-color: #4a148c;
+      color: #fff;
+    }
+    .upload-btn {
+      background-color: #6a1b9a;
+      color: #fff;
+    }
+    .book button:hover, .book input[type=file]:hover {
+      opacity: 0.9;
+    }
+    .pdf-viewer {
+      display: none;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .pdf-viewer iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+    }
+    footer {
+      background: #4a148c;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+    .guide {
+      background: #fff3e0;
+      border: 1px solid #ffcc80;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+    }
+    .guide h3 {
+      color: #e65100;
+      margin-bottom: 10px;
+    }
+    .guide ol {
+      margin-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 मेरी किताबों का कलेक्शन</h1>
+    <p>मेरी लिखी और पसंदीदा किताबें एक ही जगह</p>
+  </header>
+
+  <nav>
+    <a href="#home">होम</a>
+    <a href="#books">बुक गैलरी</a>
+    <a href="#about">लेखक परिचय</a>
+    <a href="#contact">संपर्क करें</a>
+    <a href="#guide">पब्लिश गाइड</a>
+  </nav>
+
+  <section id="home">
+    <h2>स्वागत है!</h2>
+    <p>यह मेरी पर्सनल बुक कलेक्शन वेबसाइट है। यहाँ आप मेरी किताबें देख सकते हैं और मेरे बारे में जान सकते हैं।</p>
+  </section>
+
+  <section id="books">
+    <h2>📖 बुक गैलरी</h2>
+    <div class="gallery">
+      <!-- Existing books here -->
+      <div class="book">
+        <img src="https://via.placeholder.com/200x250" alt="Book Cover">
+        <h3>भविष्य की डायरी</h3>
+        <p>एक रहस्यमयी कहानी जो आपको समय की गहराई में ले जाएगी।</p>
+        <button class="read-btn" onclick="openPDF('sample.pdf')">पढ़ें</button>
+        <input type="file" class="upload-btn" accept="application/pdf" onchange="uploadPDF(event)">
+      </div>
+      <!-- More book blocks ... -->
+    </div>
+
+    <div class="pdf-viewer" id="pdfViewer">
+      <h3>📖 PDF व्यूअर</h3>
+      <iframe id="pdfFrame"></iframe>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>✍️ लेखक परिचय</h2>
+    <p>मेरा नाम करण सैनी है। मुझे कहानियाँ लिखना और रहस्यमयी विषयों पर शोध करना पसंद है। मेरी किताबें इंसानी भावनाओं और रहस्यों के संगम को दर्शाती हैं।</p>
+  </section>
+
+  <section id="contact">
+    <h2>📬 संपर्क करें</h2>
+    <p>अगर आप मुझसे जुड़ना चाहते हैं, तो ईमेल करें: <strong>karansain@example.com</strong></p>
+  </section>
+
+  <section id="guide" class="guide">
+    <h3>🌐 GitHub Pages पर वेबसाइट पब्लिश करने की गाइड</h3>
+    <ol>
+      <li>GitHub.com पर अकाउंट बनाएँ और लॉगिन करें।</li>
+      <li>एक नया रिपॉज़िटरी बनाएँ (Public चुनें)।</li>
+      <li>इस फाइल को <code>index.html</code> नाम से सेव करें और रिपॉज़िटरी में अपलोड करें।</li>
+      <li>रिपॉज़िटरी की <strong>Settings → Pages</strong> में जाएँ।</li>
+      <li>Branch में <code>main</code> और Folder में <code>/root</code> चुनें और Save करें।</li>
+      <li>कुछ सेकंड बाद आपकी साइट का URL मिलेगा जैसे: <br><code>https://username.github.io/reponame</code></li>
+      <li>यह लिंक शेयर करें और Google Search कुछ दिनों में इसे इंडेक्स कर लेगा।</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>© 2025 मेरी किताबों का कलेक्शन | Designed with ❤️</p>
+  </footer>
+
+  <script>
+    function openPDF(file) {
+      document.getElementById('pdfViewer').style.display = 'block';
+      document.getElementById('pdfFrame').src = file;
+    }
+
+    function uploadPDF(event) {
+      const file = event.target.files[0];
+      if (file && file.type === 'application/pdf') {
+        const fileURL = URL.createObjectURL(file);
+        openPDF(fileURL);
+      } else {
+        alert('कृपया एक PDF फाइल अपलोड करें।');
+      }
+    }
+  </script>
+</body>
+</html>
